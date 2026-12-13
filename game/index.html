@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberbanner Tactics — hold the Ashen Ford</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #141a26; color: #eef2f8;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  #hud {
+    display: flex; gap: 22px; align-items: center; flex-wrap: wrap;
+    padding: 10px 18px; background: linear-gradient(90deg, #1d2a44, #3a2417);
+    border-bottom: 3px solid #f2b33d; font-size: 17px;
+  }
+  .hud-title { font-weight: 800; letter-spacing: 1px; color: #ffd94d; font-size: 20px; }
+  .hud-objective { color: #ffd9a0; font-size: 15px; }
+  #layout { display: flex; gap: 14px; padding: 14px; align-items: flex-start; }
+  #board {
+    width: 768px; height: 576px; flex: none; cursor: pointer;
+    border: 3px solid #f2b33d; border-radius: 8px; background: #8fae5a;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  }
+  #side { width: 330px; flex: none; display: flex; flex-direction: column; gap: 10px; }
+  .panel {
+    background: #1e2739; border: 1px solid #3a4a6b; border-radius: 8px; padding: 10px 12px;
+  }
+  .panel h2 { margin: 0 0 8px; font-size: 15px; letter-spacing: 1px; color: #ffd94d; }
+  .order-row {
+    display: flex; align-items: center; gap: 8px; padding: 3px 6px;
+    border-radius: 5px; font-size: 15px;
+  }
+  .order-row.enemy { color: #ffb3a3; }
+  .order-row.active { background: #f2b33d; color: #1a1408; font-weight: 700; }
+  .order-row.done { opacity: 0.55; }
+  .order-row.dead { opacity: 0.4; text-decoration: line-through; }
+  .order-mark { width: 16px; text-align: center; font-weight: 800; }
+  .order-chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 50%; color: #fff; font-weight: 800;
+    font-size: 13px; border: 2px solid rgba(0,0,0,0.45); text-shadow: 0 1px 2px #000;
+    flex: none;
+  }
+  .order-name { flex: 1; }
+  .order-hp { font-size: 13px; opacity: 0.85; }
+  .card-stats { font-size: 15px; margin-bottom: 4px; }
+  .card-sub { font-size: 13.5px; color: #b9c6dc; }
+  .card-ability { font-size: 14px; color: #ffe1a0; margin-top: 5px; }
+  .card-warn { font-size: 14px; color: #ff9d5c; margin-top: 4px; }
+  #preview { font-size: 15.5px; line-height: 1.45; min-height: 66px; }
+  #buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+  button {
+    background: #2c3c5e; color: #fff; border: 1px solid #54688f; border-radius: 7px;
+    padding: 9px 13px; font-size: 15px; font-weight: 650; cursor: pointer;
+  }
+  button:hover:not(:disabled) { background: #3a5080; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  #btn-ability { background: #8a5a12; border-color: #f2b33d; }
+  #btn-wait { background: #24503a; border-color: #57d95e; }
+  #log { font-size: 13.5px; color: #c4d2e8; line-height: 1.5; min-height: 60px; }
+  #help { font-size: 13.5px; color: #b9c6dc; line-height: 1.55; }
+  #help b { color: #fff; }
+  .swatch { display: inline-block; width: 13px; height: 13px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+</style>
+</head>
+<body>
+<header id="hud"></header>
+<main id="layout">
+  <canvas id="board" width="768" height="576"></canvas>
+  <aside id="side">
+    <section class="panel" id="order"></section>
+    <section class="panel" id="card"></section>
+    <section class="panel" id="preview"></section>
+    <div id="buttons">
+      <button id="btn-ability">★ Ability (Q)</button>
+      <button id="btn-wait">⏭ Wait / End turn (E)</button>
+      <button id="btn-restart">↻ Restart (R)</button>
+      <button id="btn-mute">🔊 Sound on</button>
+    </div>
+    <section class="panel" id="log"></section>
+    <section class="panel" id="help">
+      <b>How to play.</b> Units act in <b>turn order</b> (fastest first).
+      On your unit's turn: click a <span class="swatch" style="background:#408cff"></span><b>blue tile</b> to move,
+      then click a raider in the <span class="swatch" style="background:#ff3e30"></span><b>red band</b> to attack —
+      or attack first and skip moving. Hover a raider for the damage preview.
+      <b>Pinewood</b> gives +2 defence and 20% miss chance; <b>hills</b> give +1 defence and ranged units +2 damage;
+      the <b>Swift Scout</b> always ignores pinewood and hill movement cost;
+      the <b>river</b> can only be crossed at the two <b>fords</b>. Defenders counterattack.
+      Each hero has one <b>ability</b> per round (Q): Rally, Aimed Shot, Ember Nova, Mend, Dash.<br>
+      <b>Keys:</b> WASD/arrows cursor · Enter/Space select · Tab next hero · Q ability ·
+      E wait/end turn · Esc cancel · R restart · M mute. Mouse works for everything.
+    </section>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
